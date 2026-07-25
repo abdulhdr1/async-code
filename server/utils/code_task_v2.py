@@ -282,11 +282,11 @@ if [ -f /usr/local/bin/claude ]; then
     head -5 /usr/local/bin/claude || echo "head command failed"
     
     # Check if it's a shell script
-    if head -1 /usr/local/bin/claude | grep -q "#!/bin/sh\|#!/bin/bash\|#!/usr/bin/env bash"; then
+    if head -1 /usr/local/bin/claude | grep -q "#!/bin/sh\\|#!/bin/bash\\|#!/usr/bin/env bash"; then
         echo "Detected shell script, running with sh..."
         sh /usr/local/bin/claude < /tmp/prompt.txt
     # Check if it's a Node.js script (including env -S node pattern)
-    elif head -1 /usr/local/bin/claude | grep -q "#!/usr/bin/env.*node\|#!/usr/bin/node"; then
+    elif head -1 /usr/local/bin/claude | grep -q "#!/usr/bin/env.*node\\|#!/usr/bin/node"; then
         echo "Detected Node.js script..."
         if command -v node >/dev/null 2>&1; then
             echo "Running with node..."
@@ -323,7 +323,7 @@ if [ -f /usr/local/bin/claude ]; then
             echo "✅ Claude Code completed successfully"
         fi
     # Check if it's a Python script
-    elif head -1 /usr/local/bin/claude | grep -q "#!/usr/bin/env python\|#!/usr/bin/python"; then
+    elif head -1 /usr/local/bin/claude | grep -q "#!/usr/bin/env python\\|#!/usr/bin/python"; then
         echo "Detected Python script..."
         if command -v python3 >/dev/null 2>&1; then
             echo "Running with python3..."
